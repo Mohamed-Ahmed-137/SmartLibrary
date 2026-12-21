@@ -1,0 +1,67 @@
+﻿using SmartLibrary.Common;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace SmartLibrary.Items
+{
+    public abstract class LibraryItem
+    {
+        private static int _nextId = 1;
+
+        private string _title = "";
+        private string _author = "";
+        private string _category = "";
+
+        public int Id { get; }
+
+        public string Title
+        {
+            get { return _title; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new LibraryException("can't be empty");
+                _title = value;
+            }
+        }
+
+        public string Author
+        {
+            get { return _author; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new LibraryException("can't be empty");
+                _author = value;
+            }
+        }
+
+        public string Category
+        {
+            get { return _category; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    throw new LibraryException("can't be empty");
+                _category = value;
+            }
+        }
+
+        protected LibraryItem(string title, string author, string category)
+        {
+            Id = _nextId;
+            _nextId++;
+            Title = title;
+            Author = author;
+            Category = category;
+        }
+
+        public abstract int GetLoanDays();
+
+        public override string ToString()
+        {
+            return $"[{Id}] {Title} - {Author} ({Category})";
+        }
+    }
+}
