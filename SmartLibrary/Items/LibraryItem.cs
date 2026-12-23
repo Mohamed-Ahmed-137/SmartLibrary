@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SmartLibrary.Items
 {
-    public abstract class LibraryItem
+    public abstract class LibraryItem : ISearchable
     {
         private static int _nextId = 1;
 
@@ -62,6 +62,15 @@ namespace SmartLibrary.Items
         public override string ToString()
         {
             return $"[{Id}] {Title} - {Author} ({Category})";
+        }
+        public bool Matches(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+                return false;
+
+            return Title.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                || Author.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                || Category.Contains(keyword, StringComparison.OrdinalIgnoreCase);
         }
     }
 }

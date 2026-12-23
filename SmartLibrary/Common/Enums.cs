@@ -10,4 +10,12 @@ namespace SmartLibrary.Common
         Standard,
         Premium
     }
+    // Enum for the status of a copy of an item module 1
+    public enum CopyStatus
+    {
+        Available,
+        Borrowed,
+        Reserved,
+        InTransit
+    }
 }
