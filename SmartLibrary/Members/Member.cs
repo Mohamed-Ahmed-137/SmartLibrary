@@ -5,7 +5,7 @@ using System.Text;
 
 namespace SmartLibrary.Members
 {
-    public abstract class Member
+    public abstract class Member : ISearchable
     {
         private static int _nextId = 1;
 
@@ -39,6 +39,14 @@ namespace SmartLibrary.Members
         public override string ToString()
         {
             return $"[{Id}] {Name} ({Type})";
+        }
+
+        public bool Matches(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+                return false;
+
+            return Name.Contains(keyword, StringComparison.OrdinalIgnoreCase);
         }
     }
 }
