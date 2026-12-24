@@ -112,6 +112,7 @@ namespace SmartLibrary.Items
                 throw new LibraryException("Cannot remove a borrowed or reserved copy");
 
             branch.RemoveCopy(copy);
+            copy.Book.UnregisterCopy(copy);
         }
 
         public void RemoveBranch(Branch branch)
@@ -141,6 +142,16 @@ namespace SmartLibrary.Items
                 throw new LibraryException("Branch not found");
 
             return branch.Copies.ToList();
+        }
+
+        public LibraryItem FindById(int id)
+        {
+            for (int i = 0; i < _items.Count; i++)
+            {
+                if (_items[i].Id == id)
+                    return _items[i];
+            }
+            throw new LibraryException("Item not found");
         }
     }
 }

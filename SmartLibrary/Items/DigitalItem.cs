@@ -55,6 +55,21 @@ namespace SmartLibrary.Items
             _availableLicenses++;
         }
 
+        public override bool IsAvailable()
+        {
+            return HasAvailableLicense();
+        }
+
+        public override void TakeOne()
+        {
+            BorrowLicense();
+        }
+
+        public override void ReturnOne()
+        {
+            ReturnLicense();
+        }
+
         public override string ToString()
         {
             return $"{base.ToString()} | Available Licenses: {_availableLicenses}/{_totalLicenses}";
