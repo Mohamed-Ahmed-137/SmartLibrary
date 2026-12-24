@@ -33,6 +33,8 @@ namespace SmartLibrary.Items
             Book = book;
             CurrentBranch = branch;
             Status = CopyStatus.Available;
+
+            book.RegisterCopy(this);
         }
 
         public void ChangeStatus(CopyStatus newStatus)

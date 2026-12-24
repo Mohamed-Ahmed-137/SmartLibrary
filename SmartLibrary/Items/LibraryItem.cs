@@ -21,7 +21,7 @@ namespace SmartLibrary.Items
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new LibraryException("can't be empty");
+                    throw new LibraryException("Title can't be empty");
                 _title = value;
             }
         }
@@ -32,7 +32,7 @@ namespace SmartLibrary.Items
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new LibraryException("can't be empty");
+                    throw new LibraryException("Author can't be empty");
                 _author = value;
             }
         }
@@ -43,7 +43,7 @@ namespace SmartLibrary.Items
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
-                    throw new LibraryException("can't be empty");
+                    throw new LibraryException("Category can't be empty");
                 _category = value;
             }
         }
@@ -59,10 +59,17 @@ namespace SmartLibrary.Items
 
         public abstract int GetLoanDays();
 
+        public abstract bool IsAvailable();
+
+        public abstract void TakeOne();
+
+        public abstract void ReturnOne();
+
         public override string ToString()
         {
             return $"[{Id}] {Title} - {Author} ({Category})";
         }
+
         public bool Matches(string keyword)
         {
             if (string.IsNullOrWhiteSpace(keyword))

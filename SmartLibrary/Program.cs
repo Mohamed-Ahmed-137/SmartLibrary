@@ -5,40 +5,40 @@ using SmartLibrary.Members;
 
 namespace SmartLibrary
 {
-    class TempItem : LibraryItem
-    {
-        public TempItem(string title, string author, string category)
-            : base(title, author, category) { }
+    //class TempItem : LibraryItem
+    //{
+    //    public TempItem(string title, string author, string category)
+    //        : base(title, author, category) { }
 
-        public override int GetLoanDays() { return 14; }
-    }
+    //    public override int GetLoanDays() { return 14; }
+    //}
 
-    class TempMember : Member
-    {
-        public TempMember(string name) : base(name, MemberType.Student) { }
+    //class TempMember : Member
+    //{
+    //    public TempMember(string name) : base(name, MemberType.Student) { }
 
-        public override int GetMaxLoans() { return 3; }
-    }
+    //    public override int GetMaxLoans() { return 3; }
+    //}
     internal class Program
     {
         static void Main(string[] args)
         {
-            TempItem item = new TempItem("C# Basics", "Ali", "Programming");
-            Console.WriteLine(item);
-            Console.WriteLine("Loan Days: " + item.GetLoanDays());
+            //TempItem item = new TempItem("C# Basics", "Ali", "Programming");
+            //Console.WriteLine(item);
+            //Console.WriteLine("Loan Days: " + item.GetLoanDays());
 
-            TempMember member = new TempMember("Sara");
-            Console.WriteLine(member);
-            Console.WriteLine("Max loan days: " + member.GetMaxLoans());
+            //TempMember member = new TempMember("Sara");
+            //Console.WriteLine(member);
+            //Console.WriteLine("Max loan days: " + member.GetMaxLoans());
 
-            try
-            {
-                TempItem bad = new TempItem("", "Ali", "Programming");
-            }
-            catch (LibraryException ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-            }
+            //try
+            //{
+            //    TempItem bad = new TempItem("", "Ali", "Programming");
+            //}
+            //catch (LibraryException ex)
+            //{
+            //    Console.WriteLine("Error: " + ex.Message);
+            //}
 
             //test  module 1
 
@@ -147,8 +147,31 @@ namespace SmartLibrary
                     $"{libraryItem.Title} - Loan Days: {libraryItem.GetLoanDays()}"
                 );
             }
+            // اختبار العقد الجديد
+            var testBranch = new Branch("Giza");
+            catalog.AddBranch(testBranch);
+            var testBook = new PrintedBook("Test", "A", "Cat", "999");
+            catalog.AddItem(testBook);
+            var tc1 = new BookCopy(testBook, testBranch);
+            var tc2 = new BookCopy(testBook, testBranch);
+            catalog.AddCopy(tc1);
+            catalog.AddCopy(tc2);
 
-           
+            Console.WriteLine("\n--- Contract test ---");
+            Console.WriteLine(testBook.IsAvailable());          // True
+            testBook.TakeOne();
+            testBook.TakeOne();
+            Console.WriteLine(testBook.IsAvailable());          // False
+            try { testBook.TakeOne(); }
+            catch (LibraryException ex) { Console.WriteLine("Error: " + ex.Message); }
+            testBook.ReturnOne();
+            Console.WriteLine(testBook.IsAvailable());          // True
+            Console.WriteLine(catalog.FindById(testBook.Id).Title);   // Test
+
+            LibraryItem generic = new AudioBook("Audio", "B", "Cat", 1);
+            generic.TakeOne();
+            Console.WriteLine(generic.IsAvailable());           // False
+
         }
     }
 }
