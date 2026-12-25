@@ -87,5 +87,20 @@ namespace SmartLibrary.Reservations
             for (int i = 0; i < _reservations.Count; i++)
                 Console.WriteLine(_reservations[i]);
         }
+
+        public Reservation? FindReady(LibraryItem item)
+        {
+            for (int i = 0; i < _reservations.Count; i++)
+            {
+                if (_reservations[i].Item.Id == item.Id && _reservations[i].IsReady)
+                    return _reservations[i];
+            }
+            return null;
+        }
+
+        public List<Reservation> GetAll()
+        {
+            return new List<Reservation>(_reservations);
+        }
     }
 }

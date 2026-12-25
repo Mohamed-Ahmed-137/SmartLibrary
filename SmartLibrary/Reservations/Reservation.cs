@@ -7,7 +7,7 @@ using System.Text;
 
 namespace SmartLibrary.Reservations
 {
-    public class Reservation
+    public class Reservation : IReportable
     {
         private static int _nextId = 1;
         private LibraryItem _item;
@@ -66,6 +66,12 @@ namespace SmartLibrary.Reservations
         {
             string state = IsReady ? "Ready until " + ReadyUntil.ToString("yyyy-MM-dd") : "Waiting";
             return $"Reservation #{Id}: {Member.Name} -> {Item.Title} ({state})";
+        }
+
+        public string GetReportLine()
+        {
+            string state = IsReady ? "READY" : "waiting";
+            return $"{Member.Name} -> {Item.Title} ({state})";
         }
     }
 }
