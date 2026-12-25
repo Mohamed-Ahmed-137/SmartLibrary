@@ -48,6 +48,8 @@ namespace SmartLibrary
                         case 9: ReportService.PrintMonthlyReport(_library); break;
                         case 10: MoveTime(); break;
                         case 11: PayFine(); break;
+                        case 12: MoveCopy(); break;
+                        case 13: RemoveItem(); break;
                         case 0: running = false; break;
                         default: throw new LibraryException("Invalid choice");
                     }
@@ -76,6 +78,8 @@ namespace SmartLibrary
             Console.WriteLine("9) Monthly report");
             Console.WriteLine("10) Move time forward (testing)");
             Console.WriteLine("11) Pay fine");
+            Console.WriteLine("12) Move a copy to another branch");
+            Console.WriteLine("13) Remove item");
             Console.WriteLine("0) Exit");
         }
 
@@ -242,6 +246,31 @@ namespace SmartLibrary
             if (!decimal.TryParse(text, out value))
                 throw new LibraryException("Please enter a valid amount");
             return value;
+        }
+
+        private void MoveCopy()
+        {
+            int bookId = ReadInt("Book id: ");
+            LibraryItem item = _library.Catalog.FindById(bookId);
+
+            if (!(item is PrintedBook))
+                throw new LibraryException("Only printed books have copies");
+
+            List<BookCopy> copies = _library.GetCopiesOf(bookId);
+            for (int i = 0; i < copies.Count; i++)
+                Console.WriteLine(copies[i]);
+
+            int copyId = ReadInt("Copy id: ");
+            string branchName = ReadText("Move to branch: ");
+            _library.MoveCopy(copyId, branchName);
+            Console.WriteLine("Copy moved");
+        }
+
+        private void RemoveItem()
+        {
+            int itemId = ReadInt("Item id: ");
+            _library.RemoveItem(itemId);
+            Console.WriteLine("Item removed");
         }
     }
 }

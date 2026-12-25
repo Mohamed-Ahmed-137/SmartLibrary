@@ -1,4 +1,5 @@
-﻿using SmartLibrary.Common;
+﻿using SmartLibrary.Branchs;
+using SmartLibrary.Common;
 using SmartLibrary.Items;
 using SmartLibrary.Members;
 using SmartLibrary.Reservations;
@@ -94,6 +95,67 @@ namespace SmartLibrary
         public int DayOffset
         {
             get { return _dayOffset; }
+        }
+
+        public List<BookCopy> GetCopiesOf(int bookId)
+        {
+            List<BookCopy> result = new List<BookCopy>();
+            List<Branch> branches = Catalog.GetAllBranches();
+
+            for (int b = 0; b < branches.Count; b++)
+            {
+                for (int c = 0; c < branches[b].Copies.Count; c++)
+                {
+                    if (branches[b].Copies[c].Book.Id == bookId)
+                        result.Add(branches[b].Copies[c]);
+                }
+            }
+            return result;
+        }
+
+        public void MoveCopy(int copyId, string branchName)
+        {
+            BookCopy? found = null;
+            List<Branch> branches = Catalog.GetAllBranches();
+
+            for (int b = 0; b < branches.Count; b++)
+            {
+                for (int c = 0; c < branches[b].Copies.Count; c++)
+                {
+                    if (branches[b].Copies[c].Id == copyId)
+                        found = branches[b].Copies[c];
+                }
+            }
+
+            if (found == null)
+                throw new LibraryException("Copy not found");
+
+            Branch destination = Catalog.FindBranch(branchName);
+            Catalog.MoveCopy(found, destination);
+        }
+
+        public void RemoveItem(int itemId)
+        {
+            Catalog.FindById(itemId);
+
+            for (int i = 0; i < Loans.Loans.Count; i++)
+            {
+                if (Loans.Loans[i].Item.Id == itemId)
+                    throw new LibraryException("Cannot remove an item that has loan history");
+            }
+
+            List<Reservation> reservations = Reservations.GetAll();
+            for (int i = 0; i < reservations.Count; i++)
+            {
+                if (reservations[i].Item.Id == itemId)
+                    throw new LibraryException("Cannot remove an item that has reservations");
+            }
+
+            List<BookCopy> copies = GetCopiesOf(itemId);
+            for (int i = 0; i < copies.Count; i++)
+                Catalog.RemoveCopy(copies[i]);
+
+            Catalog.RemoveItem(itemId);
         }
 
     }
