@@ -10,7 +10,12 @@ namespace SmartLibrary.Branchs
     public class Branch
     {
         private static int _nextId = 1;
-
+        internal static void SetNextId(int id)
+        {
+            if (id < 1)
+                throw new LibraryException("Invalid id");
+            _nextId = id;
+        }
         private string _name = "";
 
         private List<BookCopy> _copies = new List<BookCopy>();

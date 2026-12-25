@@ -91,5 +91,10 @@ namespace SmartLibrary
             Loans.PayFine(memberId, amount);
         }
 
+        public int DayOffset
+        {
+            get { return _dayOffset; }
+        }
+
     }
 }

@@ -8,6 +8,12 @@ namespace SmartLibrary.Members
     public abstract class Member : ISearchable , IPayable
     {
         private static int _nextId = 1;
+        internal static void SetNextId(int id)
+        {
+            if (id < 1)
+                throw new LibraryException("Invalid id");
+            _nextId = id;
+        }
 
         private string _name = "";
 

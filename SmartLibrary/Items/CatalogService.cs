@@ -168,6 +168,10 @@ namespace SmartLibrary.Items
             }
             throw new LibraryException("Branch not found");
         }
+        public List<Branch> GetAllBranches()
+        {
+            return new List<Branch>(_branches);
+        }
     }
 }
 

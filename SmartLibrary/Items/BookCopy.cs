@@ -11,6 +11,13 @@ namespace SmartLibrary.Items
     {
         private static int _nextId = 1;
 
+        internal static void SetNextId(int id)
+        {
+            if (id < 1)
+                throw new LibraryException("Invalid id");
+            _nextId = id;
+        }
+
         public int Id { get; }
 
         public PrintedBook Book { get; }

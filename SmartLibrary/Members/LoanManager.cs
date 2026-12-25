@@ -97,4 +97,11 @@ public class LoanManager
         get { return _loans; }
     }
 
+    public void RestoreLoan(Loan loan)
+    {
+        if (loan == null)
+            throw new LibraryException("Loan cannot be null");
+        _loans.Add(loan);
+    }
+
 }

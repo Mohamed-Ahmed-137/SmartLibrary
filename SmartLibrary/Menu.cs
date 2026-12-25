@@ -9,9 +9,23 @@ namespace SmartLibrary
     public class Menu
     {
         private Library _library = new Library();
+        private const string DataFile = "library_data.txt";
 
         public void Run()
         {
+            try
+            {
+                bool loaded = DataStore.Load(_library, DataFile);
+                if (loaded)
+                    Console.WriteLine("Saved data loaded");
+            }
+            catch (LibraryException ex)
+            {
+                Console.WriteLine("Could not load saved data: " + ex.Message);
+                Console.WriteLine("Fix or delete " + DataFile + " and run again");
+                return;
+            }
+
             bool running = true;
             while (running)
             {
@@ -37,6 +51,8 @@ namespace SmartLibrary
                         case 0: running = false; break;
                         default: throw new LibraryException("Invalid choice");
                     }
+
+                    DataStore.Save(_library, DataFile);
                 }
                 catch (LibraryException ex)
                 {
@@ -195,6 +211,8 @@ namespace SmartLibrary
             string? text = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(text))
                 throw new LibraryException("Input can't be empty");
+            if (text.Contains('|'))
+                throw new LibraryException("The character | is not allowed");
             return text;
         }
 

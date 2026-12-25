@@ -9,6 +9,12 @@ namespace SmartLibrary.Members;
 public class Loan
 {
     private static int _nextId = 1;
+    internal static void SetNextId(int id)
+    {
+        if (id < 1)
+            throw new LibraryException("Invalid id");
+        _nextId = id;
+    }
 
     public int Id { get; }
     public Member Member { get; }
