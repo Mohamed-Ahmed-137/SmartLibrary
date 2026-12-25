@@ -36,4 +36,9 @@ public class MemberRegistry
         return membersWithDebt;
     }
 
+    public IReadOnlyList<Member> Members
+    {
+        get { return _members; }
+    }
+
 }

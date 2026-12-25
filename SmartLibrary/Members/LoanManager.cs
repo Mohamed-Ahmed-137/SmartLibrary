@@ -8,6 +8,7 @@ namespace SmartLibrary.Members;
 
 public class LoanManager
 {
+    
     private List<Loan> _loans = new List<Loan>();
     private CatalogService _catalog;
     private MemberRegistry _members;
@@ -90,6 +91,10 @@ public class LoanManager
                 overdue.Add(loan);
         }
         return overdue;
+    }
+    public IReadOnlyList<Loan> Loans
+    {
+        get { return _loans; }
     }
 
 }

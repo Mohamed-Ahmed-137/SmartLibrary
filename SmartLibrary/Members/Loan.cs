@@ -47,4 +47,10 @@ public class Loan
         if (days < 0) return 0;
         return days;
     }
+
+    public override string ToString()
+    {
+        return $"Loan ID : {Id} - Member Name: {Member.Name} - Item : {Item.Title} - " +
+            $"Due Date : {DueDate:yyyy-MM-dd} - Status: {(ReturnDate.HasValue ? "Returned" : "Not Returned")}";
+    }
 }
