@@ -20,7 +20,7 @@ namespace SmartLibrary
         {
             Console.WriteLine("\n-- Most borrowed items --");
             List<LibraryItem> items = library.Catalog.GetAllItems();
-            List<Loan> loans = library.Loans.GetAllLoans();
+            IReadOnlyList<Loan> loans = library.Loans.Loans;
 
             int[] counts = new int[items.Count];
             for (int i = 0; i < items.Count; i++)
@@ -57,7 +57,7 @@ namespace SmartLibrary
         private static void PrintOverdue(Library library)
         {
             Console.WriteLine("\n-- Overdue loans --");
-            List<Loan> overdue = library.Loans.GetOverdue(library.Now);
+            List<Loan> overdue = library.Loans.GetOverdueLoans(library.Now);
 
             if (overdue.Count == 0)
                 Console.WriteLine("None");
@@ -69,21 +69,13 @@ namespace SmartLibrary
         private static void PrintOwingMembers(Library library)
         {
             Console.WriteLine("\n-- Members who owe money --");
-            List<Member> members = library.Registry.GetAll();
-            bool any = false;
+            List<Member> members = library.Registry.GetMembersWithDebt();
+
+            if (members.Count == 0)
+                Console.WriteLine("None");
 
             for (int i = 0; i < members.Count; i++)
-            {
-                IPayable? payable = members[i] as IPayable;
-                if (payable != null && payable.GetAmountDue() > 0)
-                {
-                    Console.WriteLine($"{members[i].Name} owes {payable.GetAmountDue()}");
-                    any = true;
-                }
-            }
-
-            if (!any)
-                Console.WriteLine("None");
+                Console.WriteLine($"{members[i].Name} owes {members[i].GetAmountDue()}");
         }
 
         private static void PrintReservations(Library library)

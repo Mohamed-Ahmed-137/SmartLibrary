@@ -5,11 +5,13 @@ using System.Text;
 
 namespace SmartLibrary.Members
 {
-    public abstract class Member : ISearchable
+    public abstract class Member : ISearchable , IPayable
     {
         private static int _nextId = 1;
 
         private string _name = "";
+
+        private decimal _amountDue;
 
         public int Id { get; }
 
@@ -47,6 +49,26 @@ namespace SmartLibrary.Members
                 return false;
 
             return Name.Contains(keyword, StringComparison.OrdinalIgnoreCase);
+        }
+
+        public decimal GetAmountDue() 
+        {
+            return _amountDue;
+        }
+        public void AddFine(decimal amount) 
+        {
+            if (amount <= 0)
+                throw new LibraryException("Fine must be greater than zero");
+            _amountDue += amount;
+        }
+        public void Pay(decimal amount) 
+        {
+            if (amount <= 0)
+                throw new LibraryException("Payment must be greater than zero");
+            if (amount > _amountDue)
+                throw new LibraryException("You can't pay more than you owe");
+
+            _amountDue -= amount;
         }
     }
 }

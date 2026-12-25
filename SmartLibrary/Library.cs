@@ -19,8 +19,8 @@ namespace SmartLibrary
         public Library()
         {
             Catalog = new CatalogService();
-            Registry = new MemberRegistry();
-            Loans = new LoanManager();
+            Registry = new MemberRegistry();   
+            Loans = new LoanManager(Catalog, Registry);
             Reservations = new ReservationList();
         }
 
@@ -45,7 +45,7 @@ namespace SmartLibrary
             if (ready != null && ready.Member.Id != member.Id)
                 throw new LibraryException("This item is held for another member");
 
-            Loan loan = Loans.Borrow(member, item, Now);
+            Loan loan = Loans.Borrow(memberId, itemId, Now);
 
             if (ready != null)
                 Reservations.Cancel(ready.Id);
@@ -55,19 +55,9 @@ namespace SmartLibrary
 
         public Reservation? ReturnItem(int loanId)
         {
-            List<Loan> all = Loans.GetAllLoans();
-            Loan? found = null;
-            for (int i = 0; i < all.Count; i++)
-            {
-                if (all[i].Id == loanId)
-                    found = all[i];
-            }
-
-            if (found == null)
-                throw new LibraryException("Loan not found");
-
+            Loan loan = Loans.FindLoan(loanId);
             Loans.Return(loanId, Now);
-            return Reservations.NotifyNext(found.Item, Now, HoldDays);
+            return Reservations.NotifyNext(loan.Item, Now, HoldDays);
         }
 
         public Reservation ReserveItem(int memberId, int itemId)
@@ -96,5 +86,10 @@ namespace SmartLibrary
             }
             return removed;
         }
+        public void PayFine(int memberId, decimal amount)
+        {
+            Loans.PayFine(memberId, amount);
+        }
+
     }
 }

@@ -33,6 +33,7 @@ namespace SmartLibrary
                         case 8: SearchItems(); break;
                         case 9: ReportService.PrintMonthlyReport(_library); break;
                         case 10: MoveTime(); break;
+                        case 11: PayFine(); break;
                         case 0: running = false; break;
                         default: throw new LibraryException("Invalid choice");
                     }
@@ -58,6 +59,7 @@ namespace SmartLibrary
             Console.WriteLine("8) Search / list items");
             Console.WriteLine("9) Monthly report");
             Console.WriteLine("10) Move time forward (testing)");
+            Console.WriteLine("11) Pay fine");
             Console.WriteLine("0) Exit");
         }
 
@@ -129,7 +131,7 @@ namespace SmartLibrary
             else
                 throw new LibraryException("Invalid member type");
 
-            _library.Registry.Register(member);
+            _library.Registry.Add(member);
             Console.WriteLine("Registered: " + member);
         }
 
@@ -203,6 +205,24 @@ namespace SmartLibrary
             int value;
             if (!int.TryParse(text, out value))
                 throw new LibraryException("Please enter a valid number");
+            return value;
+        }
+
+        private void PayFine()
+        {
+            int memberId = ReadInt("Member id: ");
+            decimal amount = ReadDecimal("Amount: ");
+            _library.PayFine(memberId, amount);
+            Console.WriteLine("Paid");
+        }
+
+        private decimal ReadDecimal(string prompt)
+        {
+            Console.Write(prompt);
+            string? text = Console.ReadLine();
+            decimal value;
+            if (!decimal.TryParse(text, out value))
+                throw new LibraryException("Please enter a valid amount");
             return value;
         }
     }
