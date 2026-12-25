@@ -6,6 +6,7 @@
 # dotenv files
 .env
 
+
 # User-specific files
 *.rsuser
 *.suo
@@ -485,3 +486,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+
+library_data.txt*
+output.txt

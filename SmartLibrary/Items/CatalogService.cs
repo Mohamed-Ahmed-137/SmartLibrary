@@ -153,6 +153,25 @@ namespace SmartLibrary.Items
             }
             throw new LibraryException("Item not found");
         }
+
+        public List<LibraryItem> GetAllItems()
+        {
+            return new List<LibraryItem>(_items);
+        }
+
+        public Branch FindBranch(string name)
+        {
+            for (int i = 0; i < _branches.Count; i++)
+            {
+                if (_branches[i].Name.ToLower() == name.ToLower())
+                    return _branches[i];
+            }
+            throw new LibraryException("Branch not found");
+        }
+        public List<Branch> GetAllBranches()
+        {
+            return new List<Branch>(_branches);
+        }
     }
 }
 
