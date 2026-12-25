@@ -80,4 +80,16 @@ public class LoanManager
         member.Pay(amount);
     }
 
+    public List<Loan> GetOverdueLoans(DateTime now) 
+    {
+        List<Loan> overdue = new List<Loan>();
+
+        foreach (Loan loan in _loans) 
+        {
+            if (!loan.ReturnDate.HasValue && loan.GetDaysLate(now) > 0)
+                overdue.Add(loan);
+        }
+        return overdue;
+    }
+
 }

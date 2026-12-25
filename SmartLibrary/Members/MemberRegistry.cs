@@ -24,4 +24,16 @@ public class MemberRegistry
         throw new LibraryException("There is no member with this ID");
     }
 
+    public List<Member> GetMembersWithDebt()
+    {
+        List<Member> membersWithDebt = new List<Member>();
+
+        foreach (Member member in _members)
+        {
+            if (member.GetAmountDue() > 0)
+                membersWithDebt.Add(member);
+        }
+        return membersWithDebt;
+    }
+
 }
